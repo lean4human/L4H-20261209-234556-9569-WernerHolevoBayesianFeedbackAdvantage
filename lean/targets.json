@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234556-9569-WernerHolevoBayesianFeedbackAdvantage",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the two-step quantum information-reclaiming model of Rexiti, Khabbazi Oskouei and Mancini, consider the qutrit Werner–Holevo channel\n$$\n\\Phi(X)=\\tfrac12\\bigl(\\operatorname{Tr}(X)I_3-X^{\\mathsf T}\\bigr),\\qquad X\\in M_3(\\mathbb C).\n$$\nCall a finite family $K=(K_a)_{a=1}^{m_1}$ of complex $3\\times3$ matrices a Kraus decomposition of $\\Phi$ if\n$$\n\\sum_{a=1}^{m_1}K_a X K_a^\\dagger=\\Phi(X)\n\\quad\\text{for every } X\\in M_3(\\mathbb C).\n$$\nLet $L=(L_b)_{b=1}^{m_2}$ be another Kraus decomposition of the same channel. Write $|A|=(A^\\dagger A)^{1/2}$ for the positive semidefinite square root and $\\|A\\|_1=\\operatorname{Tr}|A|$ for the trace norm. The two-step Markovian and Bayesian entanglement fidelities are\n$$\nF_{\\mathrm M}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl(\\operatorname{Re}\\operatorname{Tr}(|L_b|\\,|K_a|)\\bigr)^2,\n$$\n$$\nF_{\\mathrm B}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl\\|L_b\\,|K_a|\\bigr\\|_1^2.\n$$\nDoes this channel supply a strict Bayesian advantage by satisfying both of the following assertions?\n\n- For every pair of finite Kraus decompositions $K,L$ of $\\Phi$ (with arbitrary finite lengths $m_1,m_2$), $F_{\\mathrm M}(K,L)\\le \\tfrac12$.\n- There exist two Kraus decompositions $K,L$ of $\\Phi$, each of length three, such that $F_{\\mathrm B}(K,L)>\\tfrac12$.",
+          "title": "Strict Bayesian feedback advantage for the qutrit Werner–Holevo channel",
+          "value": "A Bayesian fidelity above a bound valid for every finite Markovian Kraus pair demonstrates a strict advantage even when the environmental measurements can be optimized independently at each step. The example extends the comparison to a qutrit channel beyond the damping family studied in the paper."
+        },
+        "zh": {
+          "statement": "在 Rexiti、Khabbazi Oskouei 与 Mancini 的两步量子信息恢复模型中，考虑三能级 Werner–Holevo 信道\n$$\n\\Phi(X)=\\tfrac12\\bigl(\\operatorname{Tr}(X)I_3-X^{\\mathsf T}\\bigr),\\qquad X\\in M_3(\\mathbb C).\n$$\n称一组有限的复 $3\\times3$ 矩阵 $K=(K_a)_{a=1}^{m_1}$ 为 $\\Phi$ 的 Kraus 分解，如果\n$$\n\\sum_{a=1}^{m_1}K_a X K_a^\\dagger=\\Phi(X)\n\\quad\\text{对每个 } X\\in M_3(\\mathbb C)\\text{ 成立}.\n$$\n令 $L=(L_b)_{b=1}^{m_2}$ 为同一信道的另一组 Kraus 分解。记 $|A|=(A^\\dagger A)^{1/2}$ 为正半定矩阵平方根，$\\|A\\|_1=\\operatorname{Tr}|A|$ 为迹范数。两步马尔可夫（Markovian）反馈与贝叶斯（Bayesian）反馈的纠缠保真度分别为\n$$\nF_{\\mathrm M}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl(\\operatorname{Re}\\operatorname{Tr}(|L_b|\\,|K_a|)\\bigr)^2,\n$$\n$$\nF_{\\mathrm B}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl\\|L_b\\,|K_a|\\bigr\\|_1^2.\n$$\n该信道是否满足下列两个条件，从而给出贝叶斯反馈具有严格优势的实例？\n\n- 对 $\\Phi$ 的任意两组有限 Kraus 分解 $K,L$（长度 $m_1,m_2$ 任意），均有 $F_{\\mathrm M}(K,L)\\le \\tfrac12$。\n- 存在 $\\Phi$ 的两组 Kraus 分解 $K,L$，每组恰有三个算子，且 $F_{\\mathrm B}(K,L)>\\tfrac12$。",
+          "title": "三能级 Werner–Holevo 信道的严格贝叶斯反馈优势",
+          "value": "若贝叶斯反馈的保真度严格超过任意有限马尔可夫 Kraus 分解对的统一上界，则即使两步环境测量可各自独立优化，贝叶斯反馈仍有严格优势。该实例将原论文的比较拓展到振幅阻尼信道族之外的三能级信道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milajiguli Rexiti",
+          "Samad Khabbazi Oskouei",
+          "Stefano Mancini"
+        ],
+        "locator": "Section 5 (Conclusion), printed and PDF p. 12, first request in the final paragraph. “First, find other examples of channels for which Bayesian feedback is more effective than Marokovian one.” Section 2, pp. 2–3, Eqs. (1)–(9), specifies the Kraus representation and two-step feedback fidelities.",
+        "path": "README.md",
+        "prior_credit": "Rexiti, Khabbazi Oskouei and Mancini asked for further channel examples in Section 5 of their 2024 paper. The TrureTuring team selected the qutrit Werner–Holevo channel in issue #23263 and established the universal Markovian bound and strict Bayesian witness in the cited fixed declaration. The Werner–Holevo channel is unital and differs from the identity, so it lies outside the amplitude damping family of Section 4.2.",
+        "revision": "bc7b9aace0b87eed680f5110be3e1253d01596b2",
+        "sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c"
+      },
+      "state": "preparing",
+      "target_digest": "40923107e1ebe85acfc319a4900f83e52bad42db3f25dc759d5535d564efc0cc"
+    }
+  }
 }
