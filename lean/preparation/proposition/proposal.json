@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\n\\Phi(X)=\\tfrac12\\bigl(\\operatorname{Tr}(X)I_3-X^{\\mathsf T}\\bigr),\\qquad X\\in M_3(\\mathbb C).\n$$",
+      "id": "channel",
+      "lean_fragment": "abbrev WernerHolevoFeedback.Mat := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- The qutrit Werner–Holevo channel on complex matrices. -/\nnoncomputable def WernerHolevoFeedback.channel (X : WernerHolevoFeedback.Mat) :\n    WernerHolevoFeedback.Mat :=\n  (1 / 2 : ℂ) • (X.trace • 1 - Xᵀ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a finite family $K=(K_a)_{a=1}^{m_1}$ of complex $3\\times3$ matrices a Kraus decomposition of $\\Phi$ if\n$$\n\\sum_{a=1}^{m_1}K_a X K_a^\\dagger=\\Phi(X)\n\\quad\\text{for every } X\\in M_3(\\mathbb C).\n$$\nLet $L=(L_b)_{b=1}^{m_2}$ be another Kraus decomposition of the same channel.",
+      "id": "kraus-families",
+      "lean_fragment": "def WernerHolevoFeedback.IsKrausDecomposition {m : ℕ}\n    (K : Fin m → WernerHolevoFeedback.Mat) : Prop :=\n  ∀ X : WernerHolevoFeedback.Mat,\n    (∑ a, K a * X * (K a)ᴴ) = WernerHolevoFeedback.channel X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $|A|=(A^\\dagger A)^{1/2}$ for the positive semidefinite square root and $\\|A\\|_1=\\operatorname{Tr}|A|$ for the trace norm.",
+      "id": "absolute-value-and-norm",
+      "lean_fragment": "((CFC.abs (L b * CFC.abs (K a))).trace.re) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two environmental measurements may differ, with one fixed family for each step. In the Bayesian strategy the second correction depends on both measurement outcomes.",
+      "id": "fixed-step-measurements",
+      "lean_fragment": "    (K : Fin m₁ → WernerHolevoFeedback.Mat) (L : Fin m₂ → WernerHolevoFeedback.Mat) : ℝ :=\n  (1 / 9 : ℝ) * ∑ a, ∑ b,\n    ((CFC.abs (L b * CFC.abs (K a))).trace.re) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{\\mathrm M}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl(\\operatorname{Re}\\operatorname{Tr}(|L_b|\\,|K_a|)\\bigr)^2,\n$$",
+      "id": "markov-fidelity",
+      "lean_fragment": "noncomputable def WernerHolevoFeedback.markovFidelity {m₁ m₂ : ℕ}\n    (K : Fin m₁ → WernerHolevoFeedback.Mat) (L : Fin m₂ → WernerHolevoFeedback.Mat) : ℝ :=\n  (1 / 9 : ℝ) * ∑ a, ∑ b,\n    ((CFC.abs (L b) * CFC.abs (K a)).trace.re) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{\\mathrm B}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl\\|L_b\\,|K_a|\\bigr\\|_1^2.\n$$",
+      "id": "bayes-fidelity",
+      "lean_fragment": "noncomputable def WernerHolevoFeedback.bayesFidelity {m₁ m₂ : ℕ}\n    (K : Fin m₁ → WernerHolevoFeedback.Mat) (L : Fin m₂ → WernerHolevoFeedback.Mat) : ℝ :=\n  (1 / 9 : ℝ) * ∑ a, ∑ b,\n    ((CFC.abs (L b * CFC.abs (K a))).trace.re) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every pair of finite Kraus decompositions $K,L$ of $\\Phi$ (with arbitrary finite lengths $m_1,m_2$), $F_{\\mathrm M}(K,L)\\le \\tfrac12$.",
+      "id": "universal-markov-bound",
+      "lean_fragment": "  (∀ (m₁ m₂ : ℕ) (K : Fin m₁ → WernerHolevoFeedback.Mat)\n      (L : Fin m₂ → WernerHolevoFeedback.Mat),\n    WernerHolevoFeedback.IsKrausDecomposition K →\n    WernerHolevoFeedback.IsKrausDecomposition L →\n      WernerHolevoFeedback.markovFidelity K L ≤ 1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- There exist two Kraus decompositions $K,L$ of $\\Phi$, each of length three, such that $F_{\\mathrm B}(K,L)>\\tfrac12$.",
+      "id": "existential-bayesian-witness",
+      "lean_fragment": "  (∃ (K : Fin 3 → WernerHolevoFeedback.Mat) (L : Fin 3 → WernerHolevoFeedback.Mat),\n    WernerHolevoFeedback.IsKrausDecomposition K ∧\n    WernerHolevoFeedback.IsKrausDecomposition L ∧\n      1 / 2 < WernerHolevoFeedback.bayesFidelity K L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc7b9aace0b87eed680f5110be3e1253d01596b2",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition asks whether the fixed qutrit Werner–Holevo channel furnishes a concrete answer, by bounding all finite Markovian Kraus pairs by one half and exhibiting a length-three Bayesian pair with fidelity strictly above one half. This suffices even when each step’s Markovian measurements can be chosen independently.",
+      "credit": "The paper authors proposed the general search and described its feedback model. The Werner–Holevo choice and both specific inequalities are the TrureTuring answer recorded in issue #23263 and theorem D5.S3.Quantum.Recovery.WernerHolevoBayesianFeedbackAdvantage.result at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Section 5 of Rexiti, Khabbazi Oskouei and Mancini (2024), p. 12, asks for additional channels where Bayesian feedback outperforms Markovian feedback. The two-step comparison is defined in Section 2, Eqs. (1)–(9).",
+      "statement": "In the two-step quantum information-reclaiming model of Rexiti, Khabbazi Oskouei and Mancini, consider the qutrit Werner–Holevo channel\n$$\n\\Phi(X)=\\tfrac12\\bigl(\\operatorname{Tr}(X)I_3-X^{\\mathsf T}\\bigr),\\qquad X\\in M_3(\\mathbb C).\n$$\nCall a finite family $K=(K_a)_{a=1}^{m_1}$ of complex $3\\times3$ matrices a Kraus decomposition of $\\Phi$ if\n$$\n\\sum_{a=1}^{m_1}K_a X K_a^\\dagger=\\Phi(X)\n\\quad\\text{for every } X\\in M_3(\\mathbb C).\n$$\nLet $L=(L_b)_{b=1}^{m_2}$ be another Kraus decomposition of the same channel. Write $|A|=(A^\\dagger A)^{1/2}$ for the positive semidefinite square root and $\\|A\\|_1=\\operatorname{Tr}|A|$ for the trace norm. The two-step Markovian and Bayesian entanglement fidelities are\n$$\nF_{\\mathrm M}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl(\\operatorname{Re}\\operatorname{Tr}(|L_b|\\,|K_a|)\\bigr)^2,\n$$\n$$\nF_{\\mathrm B}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl\\|L_b\\,|K_a|\\bigr\\|_1^2.\n$$\nDoes this channel supply a strict Bayesian advantage by satisfying both of the following assertions?\n\n- For every pair of finite Kraus decompositions $K,L$ of $\\Phi$ (with arbitrary finite lengths $m_1,m_2$), $F_{\\mathrm M}(K,L)\\le \\tfrac12$.\n- There exist two Kraus decompositions $K,L$ of $\\Phi$, each of length three, such that $F_{\\mathrm B}(K,L)>\\tfrac12$.",
+      "title": "Strict Bayesian feedback advantage for the qutrit Werner–Holevo channel"
+    },
+    "zh": {
+      "contribution": "冻结命题选定三能级 Werner–Holevo 信道，要求所有有限马尔可夫 Kraus 分解对的保真度至多为二分之一，并存在每组恰有三个算子的贝叶斯分解对使保真度严格超过二分之一，由此回答原文的实例请求。",
+      "credit": "原论文作者提出实例搜索问题并定义反馈模型。具体 Werner–Holevo 信道与两个不等式来自 TrureTuring issue #23263 及固定提交 b253d330cf4d798996da941c53ba792e34f46e40 中的 result 声明。",
+      "motivation": "Rexiti、Khabbazi Oskouei 与 Mancini 的 2024 年论文第 5 节第 12 页提出寻找贝叶斯反馈更有效的其他信道实例。第 2 节式 (1)–(9) 给出两步反馈模型。",
+      "statement": "在 Rexiti、Khabbazi Oskouei 与 Mancini 的两步量子信息恢复模型中，考虑三能级 Werner–Holevo 信道\n$$\n\\Phi(X)=\\tfrac12\\bigl(\\operatorname{Tr}(X)I_3-X^{\\mathsf T}\\bigr),\\qquad X\\in M_3(\\mathbb C).\n$$\n称一组有限的复 $3\\times3$ 矩阵 $K=(K_a)_{a=1}^{m_1}$ 为 $\\Phi$ 的 Kraus 分解，如果\n$$\n\\sum_{a=1}^{m_1}K_a X K_a^\\dagger=\\Phi(X)\n\\quad\\text{对每个 } X\\in M_3(\\mathbb C)\\text{ 成立}.\n$$\n令 $L=(L_b)_{b=1}^{m_2}$ 为同一信道的另一组 Kraus 分解。记 $|A|=(A^\\dagger A)^{1/2}$ 为正半定矩阵平方根，$\\|A\\|_1=\\operatorname{Tr}|A|$ 为迹范数。两步马尔可夫（Markovian）反馈与贝叶斯（Bayesian）反馈的纠缠保真度分别为\n$$\nF_{\\mathrm M}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl(\\operatorname{Re}\\operatorname{Tr}(|L_b|\\,|K_a|)\\bigr)^2,\n$$\n$$\nF_{\\mathrm B}(K,L)=\\frac19\\sum_{a=1}^{m_1}\\sum_{b=1}^{m_2}\n   \\bigl\\|L_b\\,|K_a|\\bigr\\|_1^2.\n$$\n该信道是否满足下列两个条件，从而给出贝叶斯反馈具有严格优势的实例？\n\n- 对 $\\Phi$ 的任意两组有限 Kraus 分解 $K,L$（长度 $m_1,m_2$ 任意），均有 $F_{\\mathrm M}(K,L)\\le \\tfrac12$。\n- 存在 $\\Phi$ 的两组 Kraus 分解 $K,L$，每组恰有三个算子，且 $F_{\\mathrm B}(K,L)>\\tfrac12$。",
+      "title": "三能级 Werner–Holevo 信道的严格贝叶斯反馈优势"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234556-9569-WernerHolevoBayesianFeedbackAdvantage",
+  "review_scope": {
+    "boundary_cases": "Zero Kraus operators and singular matrices are admitted. Empty families are quantified over but cannot satisfy the channel identity. The upper bound permits equality and the Bayesian witness must strictly exceed it.",
+    "correspondence": {
+      "conclusion": "Both conjuncts are required: every admissible finite Markovian pair has fidelity at most 1/2, and some pair of length-three Kraus families has Bayesian fidelity strictly greater than 1/2.",
+      "correspondence": "The frozen English text matches the decoded publication and response exactly. Its Chinese translation preserves dimensions, operators, summation indices, both quantifier ranges and inequality directions. The frozen Lean file gives the same map, predicates, real-valued formulas and conjunctive target.",
+      "definitions": "The fixed map is the qutrit Werner–Holevo channel. Kraus families represent it on all complex matrices. The trace, ordinary transpose, conjugate transpose, positive square root, two-step Markovian product trace and Bayesian trace norm agree with the manuscript and the specialized paper formulas.",
+      "hypotheses": "Two channel uses act on complex dimension three. Each step has a fixed finite Kraus family representing the same map on every matrix, and the families may differ. The Bayesian final correction depends on both outcomes.",
+      "reviewer": "site-review-8xFQikvPhZSFCKxquQg9ktNQ1lAuQJo8OYnk1eYqFpc",
+      "scope": "The theorem is a concrete channel example for the first request in Section 5, restricted to two uses of the qutrit channel under the paper’s fixed-per-step measurement model. The paper’s higher-dimensional advantage, continuum limit and Conjecture 9 remain independent.",
+      "source_statement": "The first future-work request in Section 5, p. 12 of arXiv:2402.18941v1 asks for further examples of channels with a strict Bayesian advantage. Section 2, Eqs. (1)–(9), defines the model used to formulate the concrete registered question."
+    },
+    "dependencies": "The target imports Mathlib and defines all channel-specific predicates and expressions locally. The fixed upstream theorem is used in Solution.lean with an explicit full commit pin, with the source correspondence independently checked against the frozen target.",
+    "domains": "The domains are Matrix (Fin 3) (Fin 3) ℂ, finite families indexed by arbitrary natural lengths, and real-valued fidelities. The existential witnesses use Fin 3 for each family.",
+    "nonvacuity": "The cited fixed theorem explicitly provides canonical and rotation Kraus families with both channel identities, and with strict Bayesian fidelity above one half. Thus the universal comparison is against a nonempty class of Markovian pairs.",
+    "preparer": "site-publication-bc7b9aace0b87eed680f5110be3e1253d01596b2",
+    "reviewer": "site-review-8xFQikvPhZSFCKxquQg9ktNQ1lAuQJo8OYnk1eYqFpc",
+    "source_sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c",
+    "target_digest": "40923107e1ebe85acfc319a4900f83e52bad42db3f25dc759d5535d564efc0cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Milajiguli Rexiti",
+      "Samad Khabbazi Oskouei",
+      "Stefano Mancini"
+    ],
+    "locator": "Section 5 (Conclusion), printed and PDF p. 12, first request in the final paragraph. “First, find other examples of channels for which Bayesian feedback is more effective than Marokovian one.” Section 2, pp. 2–3, Eqs. (1)–(9), specifies the Kraus representation and two-step feedback fidelities.",
+    "path": "README.md",
+    "prior_credit": "Rexiti, Khabbazi Oskouei and Mancini asked for further channel examples in Section 5 of their 2024 paper. The TrureTuring team selected the qutrit Werner–Holevo channel in issue #23263 and established the universal Markovian bound and strict Bayesian witness in the cited fixed declaration. The Werner–Holevo channel is unital and differs from the identity, so it lies outside the amplitude damping family of Section 4.2.",
+    "revision": "bc7b9aace0b87eed680f5110be3e1253d01596b2",
+    "sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c"
+  },
+  "source_digest": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c",
+  "sources": {
+    "README.md": {
+      "sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\nabbrev WernerHolevoFeedback.Mat := Matrix (Fin 3) (Fin 3) ℂ\n\n/-- The qutrit Werner–Holevo channel on complex matrices. -/\nnoncomputable def WernerHolevoFeedback.channel (X : WernerHolevoFeedback.Mat) :\n    WernerHolevoFeedback.Mat :=\n  (1 / 2 : ℂ) • (X.trace • 1 - Xᵀ)\n\n/-- A finite Kraus family represents the same channel at its step. -/\ndef WernerHolevoFeedback.IsKrausDecomposition {m : ℕ}\n    (K : Fin m → WernerHolevoFeedback.Mat) : Prop :=\n  ∀ X : WernerHolevoFeedback.Mat,\n    (∑ a, K a * X * (K a)ᴴ) = WernerHolevoFeedback.channel X\n\n/-- Two-step entanglement fidelity with Markovian corrections. -/\nnoncomputable def WernerHolevoFeedback.markovFidelity {m₁ m₂ : ℕ}\n    (K : Fin m₁ → WernerHolevoFeedback.Mat) (L : Fin m₂ → WernerHolevoFeedback.Mat) : ℝ :=\n  (1 / 9 : ℝ) * ∑ a, ∑ b,\n    ((CFC.abs (L b) * CFC.abs (K a)).trace.re) ^ 2\n\n/-- Two-step entanglement fidelity with Bayesian corrections. -/\nnoncomputable def WernerHolevoFeedback.bayesFidelity {m₁ m₂ : ℕ}\n    (K : Fin m₁ → WernerHolevoFeedback.Mat) (L : Fin m₂ → WernerHolevoFeedback.Mat) : ℝ :=\n  (1 / 9 : ℝ) * ∑ a, ∑ b,\n    ((CFC.abs (L b * CFC.abs (K a))).trace.re) ^ 2\n\n/-- Every finite Markovian pair has fidelity at most one half, and some pair of\nthree-operator Kraus families gives Bayesian fidelity strictly above one half. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (m₁ m₂ : ℕ) (K : Fin m₁ → WernerHolevoFeedback.Mat)\n      (L : Fin m₂ → WernerHolevoFeedback.Mat),\n    WernerHolevoFeedback.IsKrausDecomposition K →\n    WernerHolevoFeedback.IsKrausDecomposition L →\n      WernerHolevoFeedback.markovFidelity K L ≤ 1 / 2) ∧\n  (∃ (K : Fin 3 → WernerHolevoFeedback.Mat) (L : Fin 3 → WernerHolevoFeedback.Mat),\n    WernerHolevoFeedback.IsKrausDecomposition K ∧\n    WernerHolevoFeedback.IsKrausDecomposition L ∧\n      1 / 2 < WernerHolevoFeedback.bayesFidelity K L)\n",
+    "state": "preparing",
+    "target_digest": "40923107e1ebe85acfc319a4900f83e52bad42db3f25dc759d5535d564efc0cc"
+  },
+  "target_id": "proposition"
+}

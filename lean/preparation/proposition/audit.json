@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula applies to the zero matrix, singular matrices, and all complex matrices. It involves no inversion of the argument or restriction to real entries.",
+      "clause": "channel",
+      "conclusion": "The Lean function returns precisely the matrix in the manuscript formula. Ordinary transpose Xᵀ corresponds to the displayed superscript T.",
+      "definitions": "The matrix abbreviation has three rows and three columns over ℂ. The complex scalar half multiplies the difference of the trace times the identity and the ordinary transpose.",
+      "dependencies": "The definition uses Mathlib matrices, their ordinary trace and transpose, the identity matrix and complex scalar multiplication.",
+      "hypotheses": "The dimension is fixed to three and the channel is fixed to this particular linear map. No positivity condition is required on an arbitrary argument X.",
+      "nonvacuity": "The function has a concrete matrix domain, and the cited upstream result supplies Kraus decompositions implementing it.",
+      "quantifiers": "The channel formula is a total function on every complex three-by-three matrix, as required by the displayed domain.",
+      "scope_and_credit": "The paper requests further examples in Section 5. The Werner–Holevo choice is the TrureTuring specialization recorded in issue #23263 and the fixed declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite lengths may differ, and zero operators are allowed. Empty families cannot represent the stated channel because its value at the identity is the identity.",
+      "clause": "kraus-families",
+      "conclusion": "The predicate expresses exactly the stated criterion for a Kraus decomposition. Its occurrence for K and L in both conjuncts enforces the channel identity at both steps.",
+      "definitions": "The finite sum of K a times X times the conjugate transpose of K a matches the Kraus representation of the channel in Eq. (1), with the fixed map specialized to Φ.",
+      "dependencies": "The predicate uses finite sums, matrix multiplication and conjugate transpose with the locally defined channel.",
+      "hypotheses": "Each of the two families must separately represent the same channel. The all-matrix identity specifies the linear extension of its action on density matrices.",
+      "nonvacuity": "The upstream canonical_is_kraus and rotation_is_kraus lemmas supply finite families satisfying the respective identities.",
+      "quantifiers": "A family is indexed by Fin m for a natural number m. The operator-sum equality is universally quantified over all complex three-by-three matrices.",
+      "scope_and_credit": "Section 2 Eq. (1) supplies the general operator-sum model, and the discussion after Eq. (5) permits different measurements at the two uses. The specialization admits all finite representations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero or singular Kraus operators and products have well-defined absolute values and trace norms, permitting padded or degenerate finite families.",
+      "clause": "absolute-value-and-norm",
+      "conclusion": "The inner CFC.abs denotes the absolute value of K a. The outer CFC.abs and real trace denote the trace norm of L b times that absolute value.",
+      "definitions": "Mathlib CFC.abs represents the positive semidefinite square root of the conjugate-transpose product. The real part of its ordinary trace gives its trace norm.",
+      "dependencies": "The target uses Mathlib continuous functional calculus and trace. The paper introduces polar correction around Eqs. (2)–(4) and uses the trace norm in Eq. (9).",
+      "hypotheses": "No invertibility or strict positive definiteness is imposed. The positive semidefinite square root is defined for the conjugate-transpose product of any matrix.",
+      "nonvacuity": "These definitions are total on the matrix domain and therefore provide real-valued fidelity summands for the concrete upstream witness.",
+      "quantifiers": "The absolute value and trace norm apply to every complex square matrix appearing in the two finite sums, including all products of branch operators.",
+      "scope_and_credit": "This is the standard matrix absolute value used in the paper’s polar decomposition, and the source explicitly invokes unitary invariance of the one-norm in Observation 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed families include two equal measurements as well as two different measurements. The product absolute value also covers singular or zero branches.",
+      "clause": "fixed-step-measurements",
+      "conclusion": "With L indexed solely by b, the formula fixes the second measurement family, while the outer absolute value represents the final correction depending on both outcomes.",
+      "definitions": "The outcome a selects K a, and outcome b selects L b independently of a. The Bayesian branch absolute value uses the accumulated product L b times the absolute value of K a.",
+      "dependencies": "Figure 1 and Eqs. (5)–(9) specify the two-step model and the second correction. The local family signatures and fidelity definitions encode that model.",
+      "hypotheses": "Both environmental measurements represent Φ, and the first correction follows the polar-decomposition model described in Section 2 of the paper.",
+      "nonvacuity": "The upstream witness uses two concrete length-three families, while the universal Markovian bound ranges over every admissible pair.",
+      "quantifiers": "The two finite families have independent lengths and are selected as whole families per step. The Bayesian double sum ranges over all pairs of outcomes.",
+      "scope_and_credit": "The paper supplies the fixed-per-step model. The registered question is its two-use specialization, with any history-indexed choice of the measurement itself outside the stated scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero operators contribute zero, and singular absolute values require no inverse. Finite sums over empty index sets are defined even though such a family cannot represent Φ.",
+      "clause": "markov-fidelity",
+      "conclusion": "The Lean real-valued expression agrees term by term with Eq. (8) after setting d=3 and writing the real trace explicitly.",
+      "definitions": "The product is the absolute value of L b times the absolute value of K a, in that order. Its real unnormalized trace is squared, and the factor is 1 divided by 3 squared.",
+      "dependencies": "The definition uses the matrix absolute value, matrix multiplication, ordinary trace, projection to the real part, and finite sums from Mathlib.",
+      "hypotheses": "The comparison applies to families satisfying both channel representation predicates. Each absolute value is positive semidefinite, so the product trace is real and nonnegative.",
+      "nonvacuity": "Admissible Kraus families exist by the fixed upstream witness and hence the universal bound constrains actual fidelity values.",
+      "quantifiers": "The two finite sums range over all first and second measurement outcomes, respectively, for arbitrary natural-number lengths of the chosen families.",
+      "scope_and_credit": "The authors derive the Markovian expression in Section 2 Eq. (8). The target specializes its dimension and channel, retaining freedom to choose both finite families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace norm is defined and nonnegative for every product, including zero and singular matrices, and all finite outcomes are included in the sum.",
+      "clause": "bayes-fidelity",
+      "conclusion": "The factor 1/9 is the source’s 1/d² at d=3, and the squared trace norm of the branch product matches Eq. (9).",
+      "definitions": "The inner branch operator is L b times the absolute value of K a. Taking the outer positive absolute value and its real trace gives the trace norm whose square is summed.",
+      "dependencies": "The local fidelity definition relies on Mathlib CFC.abs and matrix trace. The upstream definition uses traceNorm, unfolded to the same real trace in bayesian_witness at lines 726–728.",
+      "hypotheses": "The families in the comparison are Kraus representations of the same specified channel, with the Bayesian second correction depending on the accumulated branch.",
+      "nonvacuity": "The concrete canonical and rational-rotation families in the fixed theorem provide actual Bayesian fidelity values for the target.",
+      "quantifiers": "For each pair of finite Kraus families the double sum ranges over each first and second outcome, with two independent natural-number cardinalities.",
+      "scope_and_credit": "The Bayesian feedback expression is from the paper’s Eq. (9). The concrete Werner–Holevo comparison and witness are credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at one half is permitted. Unequal lengths and zero members are included, with inadmissible empty families excluded by the representation premise.",
+      "clause": "universal-markov-bound",
+      "conclusion": "The direction is non-strict upper bounding by one half for every admissible Markovian pair, precisely the first conjunct of the frozen question.",
+      "definitions": "markovFidelity is the locally specified two-step Markovian sum, and the two IsKrausDecomposition predicates refer to the same fixed qutrit channel.",
+      "dependencies": "The local matrix and fidelity definitions suffice to state the bound. Upstream result lines 740–743 match its quantifiers and inequality via the channel equality.",
+      "hypotheses": "The sole premises are the two operator-sum identities on all complex matrices. The quantifier permits arbitrary finite cardinalities and complex operators.",
+      "nonvacuity": "Both explicit length-three witness families satisfy the representation premise according to the fixed upstream theorem, so admissible pairs exist.",
+      "quantifiers": "Both lengths and both matrix families are universally quantified. Each representation predicate is an implication premise, followed by the real inequality.",
+      "scope_and_credit": "The paper asks for another channel example. The specific one-half universal bound is part of the TrureTuring answer and is stronger than a comparison against a selected Markovian pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparison excludes equality at one half. Both families have exactly three indices, and the matrix definitions remain valid even with zero members.",
+      "clause": "existential-bayesian-witness",
+      "conclusion": "The inequality one half less than Bayesian fidelity is precisely the displayed greater-than relation. In conjunction with the universal bound it supplies a strict advantage.",
+      "definitions": "bayesFidelity is the real sum of squared trace norms defined above. Both witness predicates require the operator-sum map to equal the same channel.",
+      "dependencies": "The fixed declaration’s private bayesian_witness proves the strict comparison. Its calculation at lines 724–733 uses the same absolute-value trace expression as the target.",
+      "hypotheses": "Existence must provide both exact finite channel representations. The strict lower bound is included as an obligation on the same two families.",
+      "nonvacuity": "The fixed result at lines 744–751 explicitly supplies canonicalKraus and rotationKraus, both representation proofs, and the strict Bayesian witness.",
+      "quantifiers": "There exist two families, both functions from Fin 3 into the complex matrix type. The representation identities and strict inequality are conjunctive requirements for those witnesses.",
+      "scope_and_credit": "Section 5 asks for additional channels with a Bayesian advantage. The fixed result supplies this particular example. Higher-dimensional scaling, the continuum limit and the exact Bayesian optimum are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9512ada361c355889601295b622b181cdffdbd6f3d6795ad0998b822a265469",
+  "repository": "lean4human/L4H-20261209-234556-9569-WernerHolevoBayesianFeedbackAdvantage",
+  "reviewer_operation": "site-review-8xFQikvPhZSFCKxquQg9ktNQ1lAuQJo8OYnk1eYqFpc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen question consists of a fixed channel, an all-matrix Kraus representation criterion for both steps, matrix absolute value and trace norm, two fidelity formulas, a universal Markovian upper bound and an existential strict Bayesian lower bound. The clauses account for those definitions, assumptions and both conclusions, including fixed independent measurement families, arbitrary finite lengths and length-three witnesses. These are the precise concrete obligations needed to answer the first request in Section 5 of the paper using its Section 2 two-step model. The frozen manuscript attributes the model to its authors and the specialization to later work. The Chinese and English fields preserve these obligations and their mathematical notation. The other questions in the paper have separately recorded coordinates.",
+  "source_digest": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c",
+  "target_id": "proposition"
+}
