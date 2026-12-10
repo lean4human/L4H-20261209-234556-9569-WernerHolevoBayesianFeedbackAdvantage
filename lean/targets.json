@@ -24,6 +24,30 @@
           "value": "若贝叶斯反馈的保真度严格超过任意有限马尔可夫 Kraus 分解对的统一上界，则即使两步环境测量可各自独立优化，贝叶斯反馈仍有严格优势。该实例将原论文的比较拓展到振幅阻尼信道族之外的三能级信道。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero Kraus operators and singular matrices are admitted. Empty families are quantified over but cannot satisfy the channel identity. The upper bound permits equality and the Bayesian witness must strictly exceed it.",
+        "correspondence": {
+          "conclusion": "Both conjuncts are required: every admissible finite Markovian pair has fidelity at most 1/2, and some pair of length-three Kraus families has Bayesian fidelity strictly greater than 1/2.",
+          "correspondence": "The frozen English text matches the decoded publication and response exactly. Its Chinese translation preserves dimensions, operators, summation indices, both quantifier ranges and inequality directions. The frozen Lean file gives the same map, predicates, real-valued formulas and conjunctive target.",
+          "definitions": "The fixed map is the qutrit Werner–Holevo channel. Kraus families represent it on all complex matrices. The trace, ordinary transpose, conjugate transpose, positive square root, two-step Markovian product trace and Bayesian trace norm agree with the manuscript and the specialized paper formulas.",
+          "hypotheses": "Two channel uses act on complex dimension three. Each step has a fixed finite Kraus family representing the same map on every matrix, and the families may differ. The Bayesian final correction depends on both outcomes.",
+          "reviewer": "site-review-8xFQikvPhZSFCKxquQg9ktNQ1lAuQJo8OYnk1eYqFpc",
+          "scope": "The theorem is a concrete channel example for the first request in Section 5, restricted to two uses of the qutrit channel under the paper’s fixed-per-step measurement model. The paper’s higher-dimensional advantage, continuum limit and Conjecture 9 remain independent.",
+          "source_statement": "The first future-work request in Section 5, p. 12 of arXiv:2402.18941v1 asks for further examples of channels with a strict Bayesian advantage. Section 2, Eqs. (1)–(9), defines the model used to formulate the concrete registered question."
+        },
+        "dependencies": "The target imports Mathlib and defines all channel-specific predicates and expressions locally. The fixed upstream theorem is used in Solution.lean with an explicit full commit pin, with the source correspondence independently checked against the frozen target.",
+        "domains": "The domains are Matrix (Fin 3) (Fin 3) ℂ, finite families indexed by arbitrary natural lengths, and real-valued fidelities. The existential witnesses use Fin 3 for each family.",
+        "evidence": {
+          "audit_sha256": "34284f67920af348b5f9870a05935c758198e3d077112df3ce5861ac397cb7e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9512ada361c355889601295b622b181cdffdbd6f3d6795ad0998b822a265469"
+        },
+        "nonvacuity": "The cited fixed theorem explicitly provides canonical and rotation Kraus families with both channel identities, and with strict Bayesian fidelity above one half. Thus the universal comparison is against a nonempty class of Markovian pairs.",
+        "preparer": "site-publication-bc7b9aace0b87eed680f5110be3e1253d01596b2",
+        "reviewer": "site-review-8xFQikvPhZSFCKxquQg9ktNQ1lAuQJo8OYnk1eYqFpc",
+        "source_sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c",
+        "target_digest": "40923107e1ebe85acfc319a4900f83e52bad42db3f25dc759d5535d564efc0cc"
+      },
       "source": {
         "authors": [
           "Milajiguli Rexiti",
@@ -36,7 +60,7 @@
         "revision": "bc7b9aace0b87eed680f5110be3e1253d01596b2",
         "sha256": "2f2f2ab07f598fdd99adfb33fe507f8c49486ff8ac2e7369c6a5c69064bc307c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40923107e1ebe85acfc319a4900f83e52bad42db3f25dc759d5535d564efc0cc"
     }
   }
